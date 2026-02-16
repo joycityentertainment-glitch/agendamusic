@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Agenda Música // Acceso Interno</title>
+<style>
+  body {
+    background:#ffffff;
+    color:#000;
+    font-family:"Times New Roman", serif;
+    margin:40px auto;
+    width:620px;
+    line-height:1.4;
+  }
+
+  .header {
+    text-align:center;
+    margin-bottom:40px;
+  }
+
+  .pyramid {
+    font-size:42px;
+    margin-bottom:6px;
+  }
+
+  .subtitle {
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:#444;
+  }
+
+  .section {
+    border:1px solid #ccc;
+    padding:22px;
+    margin-top:30px;
+    background:#fafafa;
+  }
+
+  .label {
+    font-size:12px;
+    margin-top:14px;
+    margin-bottom:4px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  .input {
+    width:100%;
+    padding:6px;
+    border:1px solid #bbb;
+    background:#fff;
+    font-size:13px;
+  }
+
+  .btn {
+    margin-top:18px;
+    padding:8px 14px;
+    background:#000;
+    color:#fff;
+    border:none;
+    font-size:12px;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+
+  .error {
+    margin-top:12px;
+    font-size:11px;
+    color:#b30000;
+    min-height:14px;
+  }
+
+  /* BIOMETRIC FULL PAGE */
+  #biometric {
+    display:none;
+    margin-top:0;
+    width:100%;
+    padding:40px;
+    border:none;
+    background:#fff;
+  }
+
+  .bio-title {
+    font-size:16px;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:20px;
+    text-align:center;
+  }
+
+  .scan-box {
+    border:1px solid #ccc;
+    height:260px;
+    background:#f2f2f2;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+
+  .scan-line {
+    position:absolute;
+    left:0;
+    right:0;
+    height:2px;
+    background:#000;
+    animation:scan 2.4s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { top:10%; opacity:0; }
+    10% { opacity:1; }
+    50% { top:90%; opacity:1; }
+    100% { top:10%; opacity:0; }
+  }
+
+  .scan-text {
+    font-size:13px;
+    text-align:center;
+    color:#444;
+    margin-top:10px;
+  }
+
+  .fail-text {
+    font-size:12px;
+    text-align:center;
+    color:#b30000;
+    margin-top:14px;
+    display:none;
+  }
+
+  .success-text {
+    font-size:14px;
+    text-align:center;
+    color:#008000;
+    margin-top:14px;
+    display:none;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+
+  .retry-btn {
+    display:none;
+    margin:20px auto 0 auto;
+    padding:8px 14px;
+    background:#000;
+    color:#fff;
+    border:none;
+    font-size:12px;
+    text-transform:uppercase;
+    cursor:pointer;
+  }
+
+  /* CREDITS PAGE */
+  #credits {
+    display:none;
+    margin-top:0;
+    width:100%;
+    padding:40px;
+    border:none;
+    background:#fff;
+  }
+
+  .credits-title {
+    font-size:22px;
+    text-transform:uppercase;
+    text-align:center;
+    margin-bottom:30px;
+  }
+
+  .role {
+    font-size:12px;
+    text-transform:uppercase;
+    color:#555;
+    margin-top:20px;
+    text-align:center;
+  }
+
+  .name {
+    font-size:14px;
+    text-transform:uppercase;
+    margin-top:4px;
+    text-align:center;
+  }
+
+  .divider {
+    width:80px;
+    height:1px;
+    background:#ccc;
+    margin:20px auto;
+  }
+
+  .footer {
+    font-size:11px;
+    text-transform:uppercase;
+    color:#777;
+    text-align:center;
+    margin-top:30px;
+  }
+
+  .redirect-link {
+    font-size:11px;
+    text-align:center;
+    margin-top:20px;
+  }
+
+  .redirect-link a {
+    color:#000;
+    text-decoration:none;
+    border-bottom:1px solid #000;
+    padding-bottom:1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="header">
+  <div class="pyramid">▲</div>
+  <div class="subtitle">agenda música // acceso interno</div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+  <div class="label">usuario</div>
+  <input id="user" class="input" type="text" autocomplete="off">
+
+  <div class="label">clave</div>
+  <input id="pass" class="input" type="password" placeholder="********" autocomplete="off">
+
+  <div id="error" class="error"></div>
+
+  <button class="btn" id="btn">acceder</button>
+</div>
+
+<!-- BIOMETRIC FULL PAGE -->
+<div id="biometric">
+  <div class="bio-title">verificación biométrica</div>
+
+  <div class="scan-box">
+    <div class="scan-line"></div>
+  </div>
+
+  <div class="scan-text" id="scanText">mantén tu rostro quieto. acércate a la cámara frontal…</div>
+  <div class="fail-text" id="failText">fallo de coincidencia. no se pudo verificar.</div>
+  <div class="success-text" id="successText">verificación completada</div>
+
+  <button class="retry-btn" id="retryBtn">reintentar</button>
+</div>
+
+<!-- CREDITS PAGE -->
+<div id="credits">
+  <div class="credits-title">Die alone</div>
+
+  <div class="role">dirección visual</div>
+  <div class="name">identity issues</div>
+
+  <div class="divider"></div>
+
+  <div class="role">concepto / diseño</div>
+  <div class="name">identity issues</div>
+
+  <div class="divider"></div>
+
+  <div class="role">música / composición</div>
+  <div class="name">wariakama</div>
+
+  <div class="divider"></div>
+
+  <div class="role">producción sonora</div>
+  <div class="name">wariakama</div>
+
+  <div class="divider"></div>
+
+  <div class="footer">archivo único · emisión irrepetible</div>
+
+  <div class="redirect-link">
+    <a href="diealone.html">Die alone →</a>
+  </div>
+</div>
+
+<script>
+  // Universal press binding for Windows + touch + overlays
+  function bindPress(el, fn) {
+    if (!el) return;
+    el.addEventListener("pointerdown", fn, { passive: true });
+    el.addEventListener("touchstart", fn, { passive: true });
+    el.addEventListener("mousedown", fn);
+    el.addEventListener("click", fn);
+  }
+
+  const btn = document.getElementById('btn');
+  const retryBtn = document.getElementById('retryBtn');
+
+  const login = document.getElementById('login');
+  const header = document.getElementById('header');
+  const biometric = document.getElementById('biometric');
+  const credits = document.getElementById('credits');
+
+  const error = document.getElementById('error');
+  const scanText = document.getElementById('scanText');
+  const failText = document.getElementById('failText');
+  const successText = document.getElementById('successText');
+
+  const OK_USER = 'wariakama';
+  const OK_PASS = 'diealone';
+
+  // Force GPU acceleration for ROG / Windows recording
+  const scanLine = document.querySelector('.scan-line');
+  const scanBox = document.querySelector('.scan-box');
+  if (scanLine && scanBox) {
+    scanLine.style.willChange = "transform, top";
+    scanBox.style.transform = "translateZ(0)";
+    scanBox.style.backfaceVisibility = "hidden";
+  }
+
+  function startFirstScan() {
+    // small delay so Windows fully paints biometric screen before timers
+    setTimeout(() => {
+      // FIRST SCAN (7 seconds)
+      setTimeout(() => {
+        scanText.style.display = 'none';
+        failText.style.display = 'block';
+        retryBtn.style.display = 'block';
+      }, 7000);
+    }, 50);
+  }
+
+  bindPress(btn, () => {
+    const u = document.getElementById('user').value.trim().toLowerCase();
+    const p = document.getElementById('pass').value.trim().toLowerCase();
+
+    if (u === OK_USER && p === OK_PASS) {
+      login.style.display = 'none';
+      header.style.display = 'none';
+      biometric.style.display = 'block';
+      scanText.style.display = 'block';
+      failText.style.display = 'none';
+      successText.style.display = 'none';
+      retryBtn.style.display = 'none';
+
+      startFirstScan();
+      return;
+    }
+
+    const shown = document.getElementById('user').value.trim() || 'Este usuario';
+    error.textContent = (shown + ' no está en nuestra base de datos. Has sido bloqueado para acceder a esta página.').toUpperCase();
+  });
+
+  bindPress(retryBtn, () => {
+    failText.style.display = 'none';
+    retryBtn.style.display = 'none';
+    scanText.textContent = "reintentando coincidencia facial…";
+    scanText.style.display = 'block';
+    successText.style.display = 'none';
+
+    // SECOND SCAN (5 seconds)
+    setTimeout(() => {
+      scanText.style.display = 'none';
+      successText.style.display = 'block';
+    }, 5000);
+
+    // Redirect to credits
+    setTimeout(() => {
+      biometric.style.display = 'none';
+      credits.style.display = 'block';
+    }, 6500);
+  });
+</script>
+
+</body>
+</html>

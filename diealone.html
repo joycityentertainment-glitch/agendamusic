@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Media Delivery v2.1</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      font-size: 11px;
+      color: #333333;
+    }
+
+    #top-bar {
+      background: #f2f2f2;
+      border-bottom: 1px solid #cccccc;
+      padding: 6px 12px;
+      font-size: 11px;
+      color: #555555;
+    }
+
+    #page {
+      width: 860px;
+      margin: 30px auto 40px auto;
+    }
+
+    #banner-wrapper {
+      width: 728px;
+      height: 90px;
+      margin: 0 auto 25px auto;
+      border: 1px solid #d6d6d6;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #banner-initial,
+    #banner-hero {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 728px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #banner-initial {
+      background: #ffffff;
+      color: #444444;
+      font-family: "Times New Roman", serif;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    #banner-hero {
+      background: #ffffff;
+      color: #c00000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 26px;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-top: 3px solid #ffcc00;
+      border-bottom: 3px solid #ffcc00;
+      justify-content: center;
+      text-align: center;
+      padding: 0 20px;
+      box-sizing: border-box;
+      display: none;
+    }
+
+    #banner-hero span.sub {
+      display: block;
+      font-size: 11px;
+      color: #555555;
+      font-weight: normal;
+      margin-top: 4px;
+      text-transform: none;
+    }
+
+    #content {
+      margin-top: 10px;
+      border: 1px solid #dcdcdc;
+      padding: 18px 22px 26px 22px;
+      background: #ffffff;
+    }
+
+    #breadcrumb {
+      font-size: 10px;
+      color: #777777;
+      margin-bottom: 10px;
+    }
+
+    #breadcrumb a {
+      color: #0044cc;
+      text-decoration: none;
+    }
+
+    #breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    #media-title {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333333;
+      margin-bottom: 8px;
+    }
+
+    #player-shell {
+      width: 640px;
+      margin: 0 auto;
+      border: 1px solid #c0c0c0;
+      background: #f7f7f7;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    #player-header {
+      font-size: 10px;
+      color: #666666;
+      margin-bottom: 6px;
+    }
+
+    #player-window {
+      width: 100%;
+      height: 360px;
+      background: #000000;
+      border: 1px solid #000000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #player-status-bar {
+      margin-top: 6px;
+      font-size: 10px;
+      color: #666666;
+    }
+
+    #buffer-bar {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border: 1px solid #c0c0c0;
+      margin-top: 3px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #buffer-fill {
+      width: 32%;
+      height: 100%;
+      background: #4a8ad4;
+    }
+
+    #bottom-meta {
+      margin-top: 18px;
+      font-size: 10px;
+      color: #777777;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #bottom-meta a {
+      color: #0044cc;
+      text-decoration: none;
+    }
+
+    #bottom-meta a:hover {
+      text-decoration: underline;
+    }
+
+    #footer {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #aaaaaa;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="top-bar">
+    Media Delivery v2.1
+  </div>
+
+  <div id="page">
+
+    <div id="banner-wrapper">
+      <div id="banner-initial">
+        secretskeepfriends.com
+      </div>
+      <div id="banner-hero">
+        ARE YOU A HERO?
+        <span class="sub">Click to begin confidential screening.</span>
+      </div>
+    </div>
+
+    <div id="content">
+      <div id="breadcrumb">
+        <a href="#">Home</a> &gt; <a href="#">Media</a> &gt; Delivery
+      </div>
+
+      <div id="media-title">
+        Die Alone — MEDIA FILE
+      </div>
+
+      <div id="player-shell">
+        <div id="player-header">
+          Streaming status: <span id="status-text">Connecting to media server...</span>
+        </div>
+
+        <div id="player-window">
+
+          <!-- ⭐ NEW VIMEO EMBED INSTALLED HERE ⭐ -->
+          <div style="padding:85.96% 0 0 0;position:relative;">
+            <iframe 
+              src="https://player.vimeo.com/video/1165200942?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" 
+              frameborder="0" 
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" 
+              referrerpolicy="strict-origin-when-cross-origin" 
+              style="position:absolute;top:0;left:0;width:100%;height:100%;" 
+              title="FullSizeRender">
+            </iframe>
+          </div>
+          <script src="https://player.vimeo.com/api/player.js"></script>
+
+        </div>
+
+        <div id="player-status-bar">
+          Buffering: 32%
+          <div id="buffer-bar">
+            <div id="buffer-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="bottom-meta">
+        <div>
+          <a href="#">Corporate Structure &gt;</a>
+        </div>
+        <div id="footer">
+          Last updated: 2007
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    setTimeout(function () {
+      document.getElementById('banner-initial').style.display = 'none';
+      document.getElementById('banner-hero').style.display = 'flex';
+    }, 1600);
+
+    setTimeout(function () {
+      document.getElementById('status-text').textContent = 'Negotiating connection...';
+    }, 900);
+
+    setTimeout(function () {
+      document.getElementById('status-text').textContent = 'Receiving stream header...';
+    }, 2100);
+
+    setTimeout(function () {
+      document.getElementById('status-text').textContent = 'Playing: FullSizeRender';
+    }, 3800);
+  </script>
+
+</body>
+</html>
